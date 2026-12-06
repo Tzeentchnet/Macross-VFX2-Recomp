@@ -9,7 +9,7 @@
     "sha1": "f7e0d5b2175850b77d5bd8e2efd2123d74240af9"
   },
   "project": "Macross VF-X2 Recompiled",
-  "status": "in-progress",
+  "status": "shipped",
   "targets": [
     "Windows"
   ],
@@ -27,5 +27,5 @@
       "url": "https://github.com/Tzeentchnet/Macross-VFX2-Recomp#readme"
     }
   ],
-  "notes": "The game boots through the BIOS and FMVs, reaches the title and mission briefing, and enters 3D gameplay; complete-game compatibility is not established."
+  "notes": "Windows player release (v0.1.1), also available through RecompLauncher. The game boots through the BIOS and FMVs, reaches the title and mission briefing, and enters 3D gameplay; the full campaign has not been tested yet. Japanese only in releases; the fan English patch applies when building from source."
 }
