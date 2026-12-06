@@ -55,6 +55,10 @@ nw_hud_corners = true
 
 [controller]
 default_mode = "digital"
+# Release builds default P1 to "keyboard" and the RecompLauncher passes
+# --no-launcher, so the in-game pad picker never runs. "auto" opens the first
+# connected SDL gamepad; keyboard binds remain live alongside it.
+p1_device = "auto"
 
 # Online mount gate: digests + track count + optional TOC fingerprint
 # (see docs/NETPLAY.md).
