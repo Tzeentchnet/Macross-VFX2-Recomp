@@ -4,6 +4,7 @@
 #include "codegen_setup.h"
 
 #include "psxrecomp_codegen_host.h"
+#include "src/english_localization.h"
 
 static const PsxrecompCodegenHostConfig kCodegenConfig = {
     .display_name = "Macross VF-X2",
@@ -39,6 +40,9 @@ void psx_game_codegen_relaunch_or_exit(const char* disc_path) {
     psxrecomp_codegen_host_relaunch_or_exit(disc_path);
 }
 
+/* Runs first in main(). RecompLauncher's prepare step starts the game with
+ * --prepare-english, which is handled here and exits before anything else. */
 void psx_game_codegen_forward_if_built(int argc, char** argv) {
+    macross_english_setup_main(argc, argv);
     psxrecomp_codegen_host_forward_if_built(&kCodegenConfig, argc, argv);
 }

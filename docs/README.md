@@ -52,8 +52,9 @@ paths such as `disc/`, `analysis/`, and `generated/` are evidence produced from
 the contributor's own legal disc.
 
 The upstream English patch does not declare a redistribution license. The
-project therefore downloads and verifies that patch during local preparation,
-creates ignored local overlays, and does not commit its translated pixels.
+game therefore downloads and verifies that patch on the player's PC, applies
+it to the player's own disc, and keeps the result in a local cache. Neither the
+patch nor its translated pixels are committed or released.
 See [Localization](localization.md) for the exact boundary.
 
 ## Current limitations

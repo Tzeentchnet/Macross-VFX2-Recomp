@@ -1,0 +1,397 @@
+format_version = 10
+id = "macross.localization.english"
+version = "1.0.0"
+name = "English Localization"
+author = "NXP1000, PixelatedShinobi, daburuwosagase, and getterdrill"
+description = "English mission briefings and Variable Fighter descriptions, built on your PC from your own disc and the official NXP1000 v1.0 patch."
+source_name = "NXP1000/Macross-VFX2-English v1.0"
+source_url = "https://github.com/NXP1000/Macross-VFX2-English"
+resolver = "declarative"
+prepare = "macross.english"
+save_compatibility = "shared"
+
+[[author_link]]
+name = "NXP1000"
+url = "https://github.com/NXP1000"
+
+[[target]]
+game_id = "SLPS-02237"
+disc_sha256 = "ba4cd0051cb51705c14401136a29f3364cccab83afb60d24929551a835dd56c1"
+
+[[feature]]
+id = "english"
+name = "English Localization"
+description = "Translates mission briefing graphics, Variable Fighter descriptions, and related interface text. The first time it is turned on, the game downloads the official NXP1000 v1.0 patch (about 190 KB) and applies it to a copy of your disc's sectors; nothing translated ships with this release."
+group = "Localization"
+default_enabled = false
+quick = true
+
+[[resource]]
+feature = "english"
+id = "sectors"
+label = "Translated disc sectors"
+hidden = true
+required = true
+format = "file"
+size = 634880
+sha256 = "48295a223ddadb5895ad211f40f98c01542ecfd7165859323f5fd2ba347d564f"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1280000
+resource = "sectors"
+resource_offset = 0
+size = 8192
+sha256 = "b9d25a6e0b522ac3edb79c58e6a0290c12675a6ba8014b7649059d1261b57f5b"
+expected_sha256 = "52afc974585e087a85c5cf1f9f0f6101f2a7173a8d52411d0cd10fb709085974"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1292288
+resource = "sectors"
+resource_offset = 8192
+size = 8192
+sha256 = "bd52555376a870119208b454a3ddbe6117dd398a1807cb13f4585b2e8631a796"
+expected_sha256 = "f2729b27a9fc0f5eab77c715d0fba803659df18147adc9174606e62a4a75dd35"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1302528
+resource = "sectors"
+resource_offset = 16384
+size = 22528
+sha256 = "b8d65705ab49f7d584cabd2e4b8220c14a3867af0a90488204170730ca748144"
+expected_sha256 = "baafe8b6f09114ffe4d5bb57bdc4d7e390cd96db965e2cfd55be2a47497f81a1"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1329152
+resource = "sectors"
+resource_offset = 38912
+size = 20480
+sha256 = "1c375b540611ca08898f2995c44a0e060e45b276c556cf4b6102feb647b7e07a"
+expected_sha256 = "6c016ce875d8d651dc469ee0778fa978a932867b25a8c940235d6cc35a1255b0"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1351680
+resource = "sectors"
+resource_offset = 59392
+size = 10240
+sha256 = "995d2d86bc8e14f779c0f9f0d4ceec5d2779d943aa45645616409853c31a8eea"
+expected_sha256 = "db01eb046034448fe2fd5470f7d243ab9241020f39bccf79880e380bd7d884bc"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1363968
+resource = "sectors"
+resource_offset = 69632
+size = 34816
+sha256 = "05bd6b5e3dd1c6c496a13ddef4a5f3717b645cc530c4bcf8885e649d0230d96e"
+expected_sha256 = "6c37307b23f9fee7c83de8db4b7dd58fe4f6e5deba828f4fb19886dcb5adb1ef"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1644544
+resource = "sectors"
+resource_offset = 104448
+size = 61440
+sha256 = "31cd139bdca77bbad958fa1c8b1ca9ea1ca72816da47734475f99017bc0d87cc"
+expected_sha256 = "43eb2eba5caff53670bbe4ea71082f6bdc2229e6dee8e509c2dfae01ffd9bf76"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1929216
+resource = "sectors"
+resource_offset = 165888
+size = 34816
+sha256 = "82d30867d89be389751913807340f9257ec792f0d1082bf94d28cebd76ce7eb5"
+expected_sha256 = "1706f960dbe35a3a438908eec43199b9b1b27c91bda8f90779ef51f4a834f90c"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 1966080
+resource = "sectors"
+resource_offset = 200704
+size = 12288
+sha256 = "e8ca743bbb613b8c5f94fb39141fa371b1025a10de65217c94dd09e26d84785c"
+expected_sha256 = "f98e4c18300eba0516ae08e4d613c38c585eb65b750e5f605280b6c5aeec4277"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2066432
+resource = "sectors"
+resource_offset = 212992
+size = 16384
+sha256 = "c973828099dde1d8530719fd3cf29e9396e4d3b358ef2890cf33fbfacbb92f92"
+expected_sha256 = "18b83885e52d4245a8d8416e410cc3cd9859d96b5976018f0aaaa91ea9ef7106"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2086912
+resource = "sectors"
+resource_offset = 229376
+size = 67584
+sha256 = "df6b0838cada9ae91e9b0203cd2c15a40223028cdffbf14b6d931831e5cff2eb"
+expected_sha256 = "774d4cd40f0e5b09c92c6900fa12cdfcbe0308a047f98a2b25208c9b8e616802"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2172928
+resource = "sectors"
+resource_offset = 296960
+size = 16384
+sha256 = "182b340d503d7e6ddf45f540e7be70dfd9d54783f6950bb1a915581d80076d19"
+expected_sha256 = "ac594c11e9312b4fe0f9a2a26acb2a3fe8cba77b8ef1446c0756487ed6e3119d"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2193408
+resource = "sectors"
+resource_offset = 313344
+size = 14336
+sha256 = "2b8b5484910b8700399314ed0bf12ad1842e542dec79a3945f46ff74d6504055"
+expected_sha256 = "f83a8b9cae0c1e53ef2ee5ba1f81d6ef3261c779915c69a29e8bacb953c8b059"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2209792
+resource = "sectors"
+resource_offset = 327680
+size = 12288
+sha256 = "488322a1cbb174a724b84f159706a8b9c6dc51f6853ba0dc6daaad91a32ea761"
+expected_sha256 = "72f18d3bcc8874ee298548339e01388b63b4512c3a8843b740b9eb8083908c0b"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2277376
+resource = "sectors"
+resource_offset = 339968
+size = 12288
+sha256 = "744551e946b501f0ec0d2d80d2cc5dccc5b0afb141cf4cc8b152960a063143cf"
+expected_sha256 = "fe8f654029d3bb3bc25d5826d5c720fab6c28ac983548888c085d71f08979eb6"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2293760
+resource = "sectors"
+resource_offset = 352256
+size = 14336
+sha256 = "6ff7023a941744d69e48f4e45d91fab1df34df090e3ef2d2ced593894b00a274"
+expected_sha256 = "3c09842fe2f813380eb99c3958acdf8ab7be71b25204326af2754ad997a8099a"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2312192
+resource = "sectors"
+resource_offset = 366592
+size = 14336
+sha256 = "a7bac126ceb2be668f8bcfeaa7476919b5c89397405787b7168f928b06b4cb46"
+expected_sha256 = "e726732a53e8023968c8b28917240760b970b8ca0c7478d0e97fa16c78afc298"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2379776
+resource = "sectors"
+resource_offset = 380928
+size = 12288
+sha256 = "f92de92ebb4b7d6b8aef30ae23b15c8b5a674baa0088374869d9a86af5487e03"
+expected_sha256 = "bc8348938441c7153e436d2d6f6eaa6eb2238719467bc8fe9855a473f963139f"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2396160
+resource = "sectors"
+resource_offset = 393216
+size = 14336
+sha256 = "8f87b3cb19618e8132538f3f7de3f62ff10b3fddf99d090a97dfd893a50a2454"
+expected_sha256 = "937c776903693a20f2ec7ec49d7aa7083eb2ad815854b9c505e0d7c16313219a"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2414592
+resource = "sectors"
+resource_offset = 407552
+size = 12288
+sha256 = "571f7fed397f3f1e4455eaf75bd515b34a57460ca8b5db47311de0b6f584d836"
+expected_sha256 = "a15253cf12b12be3310e1b5060c74e51af6bad66411ac98308b6745f1aafc53a"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2566144
+resource = "sectors"
+resource_offset = 419840
+size = 14336
+sha256 = "9aa44c6dedef8cccbbf0f24ca2d4f2422108e2ee167355974767ffed8335a02b"
+expected_sha256 = "c5e5449b69ba544d6142353478c0bf6fe520bd6a87ff67d5593933ff01832083"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2582528
+resource = "sectors"
+resource_offset = 434176
+size = 14336
+sha256 = "4c1a839184675f71ddb8a0870cc05bca60e1c2cac1ced1f5e7d7c51dac78edca"
+expected_sha256 = "90cdc9cd8bf9af8807051776a0546f1be8db58fb8f4899b584a428aedea582fd"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2600960
+resource = "sectors"
+resource_offset = 448512
+size = 14336
+sha256 = "3a8e5f4ea3047f5b8155eab1229fc1f839b0789d0e4fd4228b25720938acda8b"
+expected_sha256 = "6499202bce025553953125cd1fb65f2305bd7d5f27126260170a200f65aaffae"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2652160
+resource = "sectors"
+resource_offset = 462848
+size = 14336
+sha256 = "e7c7be05ceca1f022d51a3a6be1324fbcaaccb68a22df5b608e1291f9a894905"
+expected_sha256 = "ae32c78ebaabecddeb9564ed2c5e8bd32a99542664584b908da9677b01f5ba52"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2670592
+resource = "sectors"
+resource_offset = 477184
+size = 12288
+sha256 = "2042711f86835258fdf72990bcd4aa2ac317af4850a1e1329711f750fe9b4429"
+expected_sha256 = "4380091bd1de0d723d277e94fee49ac4d5c0dccda8c00238d9b7856ee6deb5e9"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2723840
+resource = "sectors"
+resource_offset = 489472
+size = 12288
+sha256 = "889ccf5c84f40fe9e6a595ce5e3b6ee30c723c7fae93cc58ae69686f3751321c"
+expected_sha256 = "d2a139b3345a6c04b9213f901b89b7187b2a7a355b9501f28bfee845fe963279"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2742272
+resource = "sectors"
+resource_offset = 501760
+size = 10240
+sha256 = "894c97c4aaf10498bd953db61da10b2c1dd11557f9a2d080d1140683ec03c972"
+expected_sha256 = "ab04d02879781bc08046d398a981625cc061256645c514c660f4c1d9735e8e3c"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2793472
+resource = "sectors"
+resource_offset = 512000
+size = 12288
+sha256 = "498f4bff3423ed89060dc4d2173d9613a58f7d0e9f4dff70df18356e5938827c"
+expected_sha256 = "13da9169d15d3879f4c7d84dd8b848289dfef385fcba428c74b71d6cb3685a7c"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2846720
+resource = "sectors"
+resource_offset = 524288
+size = 12288
+sha256 = "6bc2d1e3eaf8cbe6834cb65354cddca9ec75b4a728c6443f5c04e75e800246d2"
+expected_sha256 = "bc8b8b7785ee35fd6b680a74e5923d8f6442263103a571b5edd6e125e57db9e4"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2863104
+resource = "sectors"
+resource_offset = 536576
+size = 12288
+sha256 = "74f9d998c77d4aac73a44edd2a3b59c5e9d6caa3b21d03e2cf75f1a290b6067e"
+expected_sha256 = "39a7b7e17abe89ef1be4f68d478df8cacfeaf08fa761ac0d172149e83b574f17"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2928640
+resource = "sectors"
+resource_offset = 548864
+size = 12288
+sha256 = "ba7466424ff9c7056a4747721ae916552af1aaa0099239e11b426543797c3336"
+expected_sha256 = "49022b94f51b0eea2f091c6b771e4a175b9cd906191d803322021ab832b02481"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2942976
+resource = "sectors"
+resource_offset = 561152
+size = 2048
+sha256 = "a14b00ed08b6486ba487058f19d5f390fdb46bb16447fe24ffd2ba358e8355b6"
+expected_sha256 = "223e587c8b9c546bd0917660b3f127867d3566d7150b479937312da457d1eb08"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2947072
+resource = "sectors"
+resource_offset = 563200
+size = 14336
+sha256 = "ff1bd055f5bfb1a4f5eb8c6007f00962d00d2509763aaa1fb9356ad8ade13711"
+expected_sha256 = "7cb0a989a63520f69f238e25edf914e2d7459f6f006cffaff6b78082cb6bbb85"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 2998272
+resource = "sectors"
+resource_offset = 577536
+size = 14336
+sha256 = "5eea46684aedab09f769af538f3956e7a4fc9aa705c65627f2a5d95fd7d77ff0"
+expected_sha256 = "3e0843a3c331881a2f1d07cb7491b83309391fc3a06b8161fe059e00ae5dd4c6"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 3016704
+resource = "sectors"
+resource_offset = 591872
+size = 12288
+sha256 = "d476a889d4c41671768dcad78f5e19872be2c2394cf2a77a96c632ec7758d0d4"
+expected_sha256 = "908e1efe8de5232264f868602fe1ae6192f7a37788eab20e7814245df86abbe4"
+
+[[overlay]]
+feature = "english"
+target = "disc_user"
+offset = 41134080
+resource = "sectors"
+resource_offset = 604160
+size = 30720
+sha256 = "090ca789270e169c0ad24700499f4d91a421a8acc686889bd06298f4327e4978"
+expected_sha256 = "195ef546dc9851acd9772889556a5e26d0568bc20db124f115b686dc0a40fffa"

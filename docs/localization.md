@@ -41,30 +41,33 @@ full file list.
 
 ## Current workflow
 
-[tools/prepare_english_localization.py](../tools/prepare_english_localization.py)
-implements a lawful local conversion:
+The game prepares English on the player's PC
+([src/english_localization.cpp](../src/english_localization.cpp)), through the
+mod framework's media-preparer hook (`prepare = "macross.english"`):
 
 ```mermaid
 flowchart LR
-    Stock["Verified stock Track 1"]
-    Patch["Verified official xdelta"]
-    Tool["Verified xdelta3"]
-    Temp["Temporary patched Track 1"]
-    Validate["Validate hash, sectors, and 15-file scope"]
+    Stock["Player's Track 1 (cue/bin or chd)"]
+    Patch["Official v1.0 xdelta, size + SHA-256 checked"]
+    Decode["Built-in VCDIFF + LZMA decoder, in memory"]
+    Validate["Patched-track SHA-256"]
+    Sectors["310 changed sectors, SHA-256 checked, cached"]
     Overlay["36 guarded disc_user overlays"]
-    Delete["Delete temporary patched image"]
 
-    Stock --> Temp
-    Patch --> Temp
-    Tool --> Temp
-    Temp --> Validate
-    Validate --> Overlay
-    Temp --> Delete
+    Stock --> Decode
+    Patch --> Decode
+    Decode --> Validate
+    Validate --> Sectors
+    Sectors --> Overlay
 ```
 
-The generated package is ignored and local. Its manifest defaults the English
-feature on for fresh profiles. Each overlay includes a hash of the expected
-stock range so it cannot silently apply to the wrong disc bytes.
+The committed
+[manifest](../mods/preloaded/packages/macross.localization.english/1.0.0/manifest.toml)
+holds only offsets and hashes. The feature is off in a fresh profile.
+RecompLauncher's setup step (`--prepare-english <disc>`) prepares it and turns
+it on; zip players turn it on in Mods, and the game prepares it at launch. Each
+overlay includes a hash of the expected stock range so it cannot silently apply
+to the wrong disc bytes.
 
 The complexity is not required by the game's runtime. It exists because:
 
@@ -73,21 +76,22 @@ The complexity is not required by the game's runtime. It exists because:
    or translated pixels; and
 3. the project wants exact source-disc and overlay verification.
 
-Once generated, the package is cached and ordinary builds do not repeatedly
-decode the patch.
+Once prepared, the sectors are cached under
+`%LOCALAPPDATA%\psxrecomp\imports\macross-vfx2-english\` and later launches
+only re-check their hash.
 
 ## Could localization be simpler?
 
 Yes for local development, but not as a drop-in public replacement without
 resolving asset rights.
 
-### Option 1: keep the current generated overlay cache
+### Option 1: keep the current prepared overlay cache
 
-**Feasibility: highest. Recommended for players.**
+**Feasibility: highest. Implemented; used by players.**
 
-The current first-run import is complicated internally, but subsequent builds
-already use the generated package directly. This preserves exact upstream
-output without needing to understand TIX.
+The first-run preparation is complicated internally, but later launches use
+the cached sectors directly. This preserves exact upstream output without
+needing to understand TIX.
 
 Benefits:
 
@@ -99,7 +103,8 @@ Benefits:
 
 Cost:
 
-- first preparation needs xdelta3 and the official patch.
+- first preparation needs internet access or a hand-placed copy of the
+  official patch.
 
 ### Option 2: accept a local directory of patched TIX files
 
@@ -235,5 +240,7 @@ redistribution license. This project therefore does not commit:
 - decoded translated PNGs;
 - generated overlay payloads.
 
-Any future simpler workflow must preserve that boundary unless the rights
+The game downloads the patch from the official release on the player's PC
+and keeps the translated sectors only in that player's local cache. Any future
+simpler workflow must preserve that boundary unless the rights
 holders or patch authors provide suitable permission.

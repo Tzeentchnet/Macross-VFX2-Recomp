@@ -4,10 +4,11 @@ These packages are staged after the framework catalog. The PGXP package uses
 the framework package ID and version intentionally so this title can change its
 fresh-profile default without changing the shared implementation.
 
-- English Localization is generated locally from NXP1000's verified v1.0
-  xdelta release and the player's legal stock Track 1, then enabled by default.
-  The upstream patch and generated translated assets are intentionally absent
-  from source control. Clean setup-host builds contain neither.
+- English Localization holds only offsets and hashes. The game prepares the
+  translated sectors on the player's PC from NXP1000's verified v1.0 xdelta and
+  the player's own Track 1 (see src/english_localization.cpp). It is off in a
+  fresh profile; RecompLauncher's setup step turns it on. The upstream patch
+  and translated assets are never in source control or a release.
 - PGXP Precision is enabled by default with CPU propagation and precise culling
   left off.
 - Macross Fast Loading applies fixed 4x host pacing. It remains experimental

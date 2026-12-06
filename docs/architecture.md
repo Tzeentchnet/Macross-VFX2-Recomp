@@ -205,8 +205,10 @@ There are two distinct modification layers.
 ### Declarative packages
 
 Packages can supply guarded disc overlays and framework or title defaults.
-The English localization is entirely declarative at runtime: its generated
-manifest maps verified replacement bytes to exact logical disc ranges.
+The English localization is declarative at runtime: its manifest maps verified
+replacement bytes to exact logical disc ranges. Those bytes come from a hidden
+resource that [src/english_localization.cpp](../src/english_localization.cpp)
+prepares on the player's PC through the framework's media-preparer hook.
 
 ### Activation plugins
 

@@ -15,7 +15,7 @@ The verified release uses:
 
 ### Raw data-sector geometry
 
-The localization importer uses the Mode 2 Form 1 layout:
+The English localization preparer uses the Mode 2 Form 1 layout:
 
 | Region | Raw-sector offset | Size |
 |---|---:|---:|

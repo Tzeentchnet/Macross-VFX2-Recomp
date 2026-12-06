@@ -29,10 +29,20 @@ caches in cache\. To update, unzip a new release over this folder.
 
 English
 -------
-This release is in Japanese. The fan English patch by NXP1000 and its
-translators (https://github.com/NXP1000/Macross-VFX2-English) is not
-included, because it has no redistribution license. Building from source
-applies it to your own disc; see README.md.
+The game can be played in English with the fan translation by NXP1000 and
+its translators (https://github.com/NXP1000/Macross-VFX2-English). The patch
+has no redistribution license, so none of it is in this folder. Instead the
+game downloads the official v1.0 patch (about 190 KB) from that GitHub release,
+checks it, and applies it to your own disc. This takes a few seconds and needs
+internet access once.
+
+- RecompLauncher does this during setup and turns English on.
+- With this zip, open Mods in the launcher, turn on English Localization, and
+  press Launch.
+
+Offline: download Macross_VFX2_ENG.xdelta from the v1.0 release on another PC
+and put it next to Macross_VF_X2_Recompiled.exe. Without English the game is
+in Japanese.
 
 License
 -------

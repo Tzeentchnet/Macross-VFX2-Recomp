@@ -20,100 +20,6 @@ set(PSX_ENABLE_VULKAN ON CACHE BOOL
 
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
-option(MACROSS_ENABLE_ENGLISH_LOCALIZATION
-    "Generate the default-on English localization mod from NXP1000 v1.0" ON)
-set(MACROSS_ENGLISH_PATCH "" CACHE FILEPATH
-    "Optional local Macross_VFX2_ENG.xdelta v1.0 (otherwise downloaded)")
-set(MACROSS_XDELTA3_EXECUTABLE "" CACHE FILEPATH
-    "Optional local xdelta3 executable with LZMA support")
-
-set(MACROSS_MOD_PACKAGES_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded/packages")
-set(MACROSS_ENGLISH_TOOL
-    "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare_english_localization.py")
-set(MACROSS_ENGLISH_PACKAGE_DIR
-    "${MACROSS_MOD_PACKAGES_DIR}/macross.localization.english")
-set(MACROSS_PREPARED_TRACK
-    "${CMAKE_CURRENT_SOURCE_DIR}/disc/Macross VF-X2 (Japan) (Track 1).bin")
-set(MACROSS_SOURCE_TRACK
-    "${CMAKE_CURRENT_SOURCE_DIR}/game/Macross VF-X2 (Japan) (Track 1).bin")
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${MACROSS_ENGLISH_TOOL}"
-    "${MACROSS_PREPARED_TRACK}"
-    "${MACROSS_SOURCE_TRACK}")
-
-if(MACROSS_ENABLE_ENGLISH_LOCALIZATION)
-    find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
-    if(EXISTS "${MACROSS_PREPARED_TRACK}")
-        set(_MACROSS_ENGLISH_SOURCE "${MACROSS_PREPARED_TRACK}")
-    elseif(EXISTS "${MACROSS_SOURCE_TRACK}")
-        set(_MACROSS_ENGLISH_SOURCE "${MACROSS_SOURCE_TRACK}")
-    else()
-        set(_MACROSS_ENGLISH_SOURCE "")
-    endif()
-
-    if(_MACROSS_ENGLISH_SOURCE)
-        set(_MACROSS_ENGLISH_COMMAND
-            "${Python3_EXECUTABLE}" "${MACROSS_ENGLISH_TOOL}"
-            --source-track "${_MACROSS_ENGLISH_SOURCE}"
-            --packages-dir "${MACROSS_MOD_PACKAGES_DIR}")
-        if(MACROSS_ENGLISH_PATCH)
-            list(APPEND _MACROSS_ENGLISH_COMMAND
-                --patch "${MACROSS_ENGLISH_PATCH}")
-        endif()
-        if(MACROSS_XDELTA3_EXECUTABLE)
-            list(APPEND _MACROSS_ENGLISH_COMMAND
-                --xdelta3 "${MACROSS_XDELTA3_EXECUTABLE}")
-        endif()
-        execute_process(
-            COMMAND ${_MACROSS_ENGLISH_COMMAND}
-            RESULT_VARIABLE _MACROSS_ENGLISH_RESULT
-            OUTPUT_VARIABLE _MACROSS_ENGLISH_STDOUT
-            ERROR_VARIABLE _MACROSS_ENGLISH_STDERR
-            OUTPUT_STRIP_TRAILING_WHITESPACE
-            ERROR_STRIP_TRAILING_WHITESPACE)
-        if(NOT _MACROSS_ENGLISH_RESULT EQUAL 0)
-            message(FATAL_ERROR
-                "Unable to prepare the English localization mod.\n"
-                "${_MACROSS_ENGLISH_STDOUT}\n${_MACROSS_ENGLISH_STDERR}\n"
-                "Provide the verified patch with "
-                "-DMACROSS_ENGLISH_PATCH=<path>, or opt out with "
-                "-DMACROSS_ENABLE_ENGLISH_LOCALIZATION=OFF.")
-        endif()
-        message(STATUS "${_MACROSS_ENGLISH_STDOUT}")
-    else()
-        execute_process(
-            COMMAND "${Python3_EXECUTABLE}" "${MACROSS_ENGLISH_TOOL}"
-                --packages-dir "${MACROSS_MOD_PACKAGES_DIR}" --clean
-            RESULT_VARIABLE _MACROSS_ENGLISH_CLEAN_RESULT
-            OUTPUT_QUIET
-            ERROR_VARIABLE _MACROSS_ENGLISH_CLEAN_STDERR
-            ERROR_STRIP_TRAILING_WHITESPACE)
-        if(NOT _MACROSS_ENGLISH_CLEAN_RESULT EQUAL 0)
-            message(FATAL_ERROR
-                "Unable to clear the generated English localization package: "
-                "${_MACROSS_ENGLISH_CLEAN_STDERR}")
-        endif()
-        message(STATUS
-            "Macross English localization will be generated after the legal "
-            "Track 1 image is prepared")
-    endif()
-elseif(EXISTS "${MACROSS_ENGLISH_PACKAGE_DIR}")
-    find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
-    execute_process(
-        COMMAND "${Python3_EXECUTABLE}" "${MACROSS_ENGLISH_TOOL}"
-            --packages-dir "${MACROSS_MOD_PACKAGES_DIR}" --clean
-        RESULT_VARIABLE _MACROSS_ENGLISH_CLEAN_RESULT
-        OUTPUT_QUIET
-        ERROR_VARIABLE _MACROSS_ENGLISH_CLEAN_STDERR
-        ERROR_STRIP_TRAILING_WHITESPACE)
-    if(NOT _MACROSS_ENGLISH_CLEAN_RESULT EQUAL 0)
-        message(FATAL_ERROR
-            "Unable to clear the generated English localization package: "
-            "${_MACROSS_ENGLISH_CLEAN_STDERR}")
-    endif()
-endif()
-
 set(PSX_PRELOADED_MODS "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded")
 if(NOT IS_DIRECTORY "${PSX_PRELOADED_MODS}")
     set(PSX_PRELOADED_MODS "NONE")
@@ -137,6 +43,24 @@ psxrecomp_add_game_runtime(psx-runtime
 
 target_sources(psx-runtime PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src/macross_mods.c")
+
+# English localization: the game applies the official NXP1000 xdelta to the
+# player's own disc the first time English is turned on (src/
+# english_localization.cpp). xz-embedded decodes the patch's LZMA sections.
+set(MACROSS_XZ_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/xz-embedded")
+add_library(macross_xz STATIC
+    "${MACROSS_XZ_DIR}/xz_crc32.c"
+    "${MACROSS_XZ_DIR}/xz_dec_stream.c"
+    "${MACROSS_XZ_DIR}/xz_dec_lzma2.c")
+target_include_directories(macross_xz PUBLIC "${MACROSS_XZ_DIR}")
+target_compile_definitions(macross_xz PRIVATE XZ_DEC_DYNALLOC)
+target_sources(psx-runtime PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/english_localization.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/english_vcdiff.cpp")
+target_link_libraries(psx-runtime PRIVATE macross_xz)
+if(WIN32)
+    target_link_libraries(psx-runtime PRIVATE winhttp)
+endif()
 
 # Stage runtime configs next to the exe for direct build/ launches.
 # recomplauncher.json belongs beside the exe in every release folder.

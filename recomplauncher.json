@@ -11,6 +11,11 @@
       "check": { "ids": ["SLPS-02237"] }
     }
   ],
+  "prepare": {
+    "program": ["Macross_VF_X2_Recompiled.exe"],
+    "args": ["--prepare-english", "{input:game}"],
+    "label": "Applying the English translation to your disc"
+  },
   "start": {
     "program": ["Macross_VF_X2_Recompiled.exe"],
     "args": ["--disc", "{input:game}", "--no-launcher"]

@@ -17,7 +17,7 @@ claim.
 |---|---:|---|
 | Renderer | Vulkan | OpenGL/software remain fallback paths when needed. |
 | Internal Resolution | 4x | Uses the pinned framework package's fresh-profile default. |
-| English Localization | On | Generated locally from NXP1000's verified v1.0 release; translates mission briefings and Variable Fighter descriptions. |
+| English Localization | On with RecompLauncher, off in the zip | Prepared on the player's PC from their own disc and NXP1000's verified v1.0 patch; translates mission briefings and Variable Fighter descriptions. |
 | PGXP Precision | On | Geometry correction and perspective-correct texturing are on. CPU propagation and precise culling remain off. |
 | Fast Loading | 4x | Fixed title package, on by default. See the qualification note below. |
 | Native Widescreen | Off | Experimental native 16:9 rendering; not image stretching. Known backdrop defects prevent enabling it by default. |
@@ -80,8 +80,6 @@ not be distributed as source-game content.
 - Ninja
 - A C/C++ toolchain supporting C99, C++17, and C++20
 - Vulkan SDK with `glslc` available when building the default Vulkan renderer
-- Internet access on the first localized configure, unless the verified
-  English xdelta and xdelta3 executable are supplied locally
 
 SDL3 is used by default and is fetched by PSXRecomp when a suitable system
 package is unavailable. The tested Windows build used CMake 4.4.4, Ninja
@@ -108,9 +106,6 @@ cmake --build .\build-release --target psx-runtime --parallel
 
 The generation command verifies and prepares the disc, generates OpenBIOS and
 the game C sources, and builds the required emitters if they are missing.
-The following CMake configure also downloads and verifies the official
-NXP1000 v1.0 English patch, applies it only to a temporary copy, and generates
-a native PSXRecomp overlay package under the ignored local mod directory.
 
 Alternatively, configure and build before generation, launch
 `build-release\Macross_VF_X2_Recompiled.exe`, and use the recomp-ui first-run
@@ -133,7 +128,7 @@ Optional command-line arguments are forwarded to the selected executable.
 
 ### English localization
 
-The default-on **English Localization** mod uses
+The **English Localization** mod uses
 [NXP1000/Macross-VFX2-English](https://github.com/NXP1000/Macross-VFX2-English)
 v1.0. It translates mission briefing graphics, descriptions for the Variable
 Fighters, and related interface text. Translation credits from the upstream
@@ -141,35 +136,35 @@ project are PixelatedShinobi, daburuwosagase, and getterdrill; NXP1000
 published the xdelta release.
 
 The upstream repository does not currently declare a redistribution license,
-so neither its xdelta nor translated game assets are committed here. During a
-local configure, [the preparation tool](tools/prepare_english_localization.py):
+so neither its xdelta nor translated game assets are in this repository or in
+any release. The committed
+[package manifest](mods/preloaded/packages/macross.localization.english/1.0.0/manifest.toml)
+holds only offsets and hashes. The game builds the translated data on the
+player's PC ([src/english_localization.cpp](src/english_localization.cpp)):
 
-1. verifies the stock raw Track 1 SHA-256;
-2. downloads the exact upstream v1.0 xdelta and verifies
-   `e26291021c82e49a4c7e429c82fa729775ba6311df757e6355a28335c7caa66a`;
-3. downloads a pinned Apache-2.0 xdelta3 build, unless one was supplied;
-4. verifies the patched Track 1 result and its expected 310 changed sectors;
-5. converts those changes into hash-guarded `disc_user` overlays; and
-6. deletes the temporary patched disc.
+1. It gets the official v1.0 xdelta from the NXP1000 GitHub release. Any file
+   that isn't exactly 191,636 bytes with SHA-256
+   `e26291021c82e49a4c7e429c82fa729775ba6311df757e6355a28335c7caa66a` is
+   rejected, whether it was downloaded, cached, or placed by hand.
+2. Its built-in VCDIFF decoder (LZMA through the vendored
+   [xz-embedded](third_party/xz-embedded/README.md)) applies the patch in
+   memory to Track 1 of the player's own `.cue`/`.bin` or `.chd`.
+3. It checks the SHA-256 of the whole patched track, then keeps only the 310
+   changed sectors (634,880 bytes, also hash-checked) in
+   `%LOCALAPPDATA%\psxrecomp\imports\macross-vfx2-english\`.
+4. The mod framework applies them as 36 hash-guarded `disc_user` overlays.
 
-Only the ignored local package and build output contain the generated overlay
-payloads. Do not commit them or include them in a public release without
-permission from the upstream patch authors. Clean setup-host builds contain
-the importer but no patch or translated assets; players generate those from
-their own legal disc during setup.
+**RecompLauncher** runs this as its setup step
+(`Macross_VF_X2_Recompiled.exe --prepare-english <disc>`) and turns English on,
+unless the player has already turned it off in Mods. **Zip** players turn on
+English Localization in Mods, and the game prepares it at the next launch.
+Preparing takes a few seconds and needs internet access once. If it fails, the
+game stays in Japanese and setup still finishes.
 
-For an offline configure, provide the exact upstream patch and a local xdelta3
-with LZMA support:
-
-```powershell
-cmake -S . -B .\build-release -G Ninja `
-    -DMACROSS_ENGLISH_PATCH="C:\path\Macross_VFX2_ENG.xdelta" `
-    -DMACROSS_XDELTA3_EXECUTABLE="C:\path\xdelta3.exe"
-```
-
-Set `-DMACROSS_ENABLE_ENGLISH_LOCALIZATION=OFF` to omit the package entirely.
-Once generated, players can still disable **English Localization** in Mods;
-existing profile state takes precedence over its fresh-profile default.
+To prepare English offline, download
+[Macross_VFX2_ENG.xdelta](https://github.com/NXP1000/Macross-VFX2-English/releases/download/v1.0/Macross_VFX2_ENG.xdelta)
+on another PC and put it beside the game executable or in the cache folder
+above. The same hash check applies.
 
 ### Vulkan and 4x Internal Resolution
 
@@ -246,6 +241,8 @@ culling fixes before native widescreen can be considered production-ready.
 - English localization import, 36 overlay guards, and runtime resolution:
   passed
 - English mission briefing rendering: passed
+- In-game English preparation (download and hash check, built-in decode,
+  RecompLauncher setup step, preparation at launch): passed
 - PGXP activation in 3D gameplay: passed
 - Boot, FMVs, title, briefing, fighter selection, and first mission entry:
   passed
@@ -289,8 +286,8 @@ documented in [Disc and file formats](docs/file-formats.md).
 |-- codegen_setup.c / codegen_setup.h
 |-- docs/
 |-- mods/preloaded/
-|-- src/macross_mods.c
-|-- tools/prepare_english_localization.py
+|-- src/                # title mods and English preparation
+|-- third_party/xz-embedded/
 |-- seeds/
 |-- psxrecomp/          # pinned framework submodule
 |-- recomp-ui/          # pinned launcher UI submodule
